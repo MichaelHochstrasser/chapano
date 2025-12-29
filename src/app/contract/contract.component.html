@@ -1,0 +1,21 @@
+<!-- contract.component.html -->
+<div class="p-fluid p-formgrid p-grid">
+  <div class="p-field p-col-4">
+    <label>Erwachsene</label>
+    <input type="number" [(ngModel)]="adults">
+  </div>
+
+  <div class="p-field p-col-4">
+    <label>Kinder (6–16)</label>
+    <input type="number" [(ngModel)]="children">
+  </div>
+
+  <div class="p-field p-col-4">
+    <label>Nächte</label>
+    <input type="number" [(ngModel)]="nights">
+  </div>
+</div>
+
+<button (click)="generatePdf()">
+  Mietvertrag als PDF generieren
+</button>
