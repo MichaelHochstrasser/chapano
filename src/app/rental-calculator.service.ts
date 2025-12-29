@@ -5,30 +5,48 @@ import {RentalInput} from "./contract/RentalInput";
 @Injectable({ providedIn: 'root' })
 export class RentalCalculatorService {
 
+// rental-calculator.service.ts
   calculate(input: RentalInput) {
-    const chalet = 180 * input.nights;
-    const utilities = 50 * input.nights;
-    const laundry = 20 * (input.adults + input.children);
-    const cleaning = 150;
-    const taxAdults = 3 * input.adults * input.nights;
-    const taxChildren = 1.5 * input.children * input.nights;
+    const positions = [
+      {
+        label: 'Chalet pro Nacht',
+        qty: input.nights,
+        unit: 180
+      },
+      {
+        label: 'Strom / Heizung / Holz',
+        qty: input.nights,
+        unit: 50
+      },
+      {
+        label: 'Bett- & Küchenwäsche',
+        qty: input.adults + input.children,
+        unit: 20
+      },
+      {
+        label: 'Endreinigung',
+        qty: 1,
+        unit: 150
+      },
+      {
+        label: 'Kurtaxe Erwachsene',
+        qty: input.adults * input.nights,
+        unit: 3
+      },
+      {
+        label: 'Kurtaxe Kinder (6–16)',
+        qty: input.children * input.nights,
+        unit: 1.5
+      }
+    ];
 
-    const total =
-      chalet +
-      utilities +
-      laundry +
-      cleaning +
-      taxAdults +
-      taxChildren;
+    const rows = positions.map(p => ({
+      ...p,
+      total: p.qty * p.unit
+    }));
 
-    return {
-      chalet,
-      utilities,
-      laundry,
-      cleaning,
-      taxAdults,
-      taxChildren,
-      total
-    };
+    const total = rows.reduce((sum, r) => sum + r.total, 0);
+
+    return { rows, total };
   }
 }
