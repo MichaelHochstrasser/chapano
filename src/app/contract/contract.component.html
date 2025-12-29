@@ -1,21 +1,17 @@
-<!-- contract.component.html -->
-<div class="p-fluid p-formgrid p-grid">
-  <div class="p-field p-col-4">
-    <label>Erwachsene</label>
-    <input type="number" [(ngModel)]="adults">
-  </div>
+<div class="contract-config">
+  <h3>Mieterinformationen</h3>
+  <label>Vorname: <input [(ngModel)]="firstname" /></label><br />
+  <label>Nachname: <input [(ngModel)]="lastname" /></label><br />
+  <label>Strasse und Nummer: <input [(ngModel)]="addressline" /></label><br />
+  <label>PLZ: <input [(ngModel)]="zip" /></label><br />
+  <label>Ort: <input [(ngModel)]="place" /></label><br />
+  <label>Email: <input [(ngModel)]="email" /></label><br />
+  <label>Mobile: <input [(ngModel)]="mobile" /></label><br />
 
-  <div class="p-field p-col-4">
-    <label>Kinder (6–16)</label>
-    <input type="number" [(ngModel)]="children">
-  </div>
+  <h3>Mietdetails</h3>
+  <label>Erwachsene: <input type="number" [(ngModel)]="adults" min="1" /></label><br />
+  <label>Kinder 6-16: <input type="number" [(ngModel)]="children" min="0" /></label><br />
+  <label>Nächte: <input type="number" [(ngModel)]="nights" min="1" /></label><br />
 
-  <div class="p-field p-col-4">
-    <label>Nächte</label>
-    <input type="number" [(ngModel)]="nights">
-  </div>
+  <button (click)="generatePdf()">PDF Mietvertrag generieren</button>
 </div>
-
-<button (click)="generatePdf()">
-  Mietvertrag als PDF generieren
-</button>

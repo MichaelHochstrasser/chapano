@@ -1,6 +1,6 @@
 // rental-calculator.service.ts
 import { Injectable } from '@angular/core';
-import {RentalInput} from "./contract/RentalInput";
+import {RentalInput} from "./RentalInput";
 
 @Injectable({ providedIn: 'root' })
 export class RentalCalculatorService {

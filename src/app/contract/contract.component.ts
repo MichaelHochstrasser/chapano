@@ -1,31 +1,49 @@
-// contract.component.ts
 import { Component } from '@angular/core';
 import {PdfService} from "../pdf.service";
+import {RentalInput} from "../RentalInput";
 import {FormsModule} from "@angular/forms";
-import {CommonModule} from "@angular/common";
 
 @Component({
   selector: 'app-contract',
-  standalone: true,
+  templateUrl: './contract.component.html',
   imports: [
-    CommonModule,
     FormsModule
   ],
-  templateUrl: './contract.component.html'
+  standalone: true
 })
 export class ContractComponent {
 
-  adults = 2;
-  children = 0;
-  nights = 3;
+  // Mieterdaten
+  firstname = 'Rahel';
+  lastname = 'Haldimann';
+  addressline = 'Im Winkel 9';
+  zip = '8911';
+  place = 'Rifferswil';
+  email = 'rahel.haldimann@gmail.com';
+  mobile = '079 771 49 76';
 
-  constructor(private pdf: PdfService) {}
+  // Mietdetails
+  adults = 2;
+  children = 1;
+  nights = 7;
+
+  constructor(private pdfService: PdfService) {}
 
   generatePdf() {
-    this.pdf.generateContract({
+    const rentalInput: RentalInput = {
       adults: this.adults,
       children: this.children,
-      nights: this.nights
-    });
+      nights: this.nights,
+      tenant: {
+        firstname: this.firstname,
+        lastname: this.lastname,
+        addressline: this.addressline,
+        zip: this.zip,
+        place: this.place,
+        email: this.email,
+        mobile: this.mobile,
+      }
+    };
+    this.pdfService.generateContract(rentalInput);
   }
 }

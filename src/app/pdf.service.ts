@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import jsPDF from 'jspdf';
 import { RentalCalculatorService } from './rental-calculator.service';
-import {RentalInput} from "./contract/RentalInput";
+import {RentalInput} from "./RentalInput";
 
 @Injectable({ providedIn: 'root' })
 export class PdfService {
@@ -13,12 +13,12 @@ export class PdfService {
     const { rows, total } = this.calc.calculate(input);
 
     const pageHeight = 280;
-    let y = 15;
+    let y = 30;
 
     const ensurePage = (space = 10) => {
       if (y + space > pageHeight) {
         doc.addPage();
-        y = 15;
+        y = 30;
       }
     };
 
@@ -54,7 +54,7 @@ export class PdfService {
     y += 40;
 
     /* =========================
-       MIETER (Beispielwerte – später dynamisch)
+       MIETER
     ========================= */
     ensurePage(30);
     doc.setFontSize(12);
@@ -62,13 +62,18 @@ export class PdfService {
     y += 6;
 
     doc.setFontSize(10);
-    doc.text([
-      'Haldimann Rahel',
-      '8911 Rifferswil - Im Winkel 9',
-      'Email: rahel.haldimann@gmail.com',
-      'Mobile: 079 771 49 76'
-    ], 20, y);
-    y += 28;
+    doc.text(
+      [
+        `${input.tenant.firstname} ${input.tenant.lastname}`,
+        input.tenant.addressline,
+        `${input.tenant.zip} ${input.tenant.place}`,
+        `Email: ${input.tenant.email}`,
+        `Mobile: ${input.tenant.mobile}`
+      ],
+      20,
+      y
+    );
+    y += 30;
 
     /* =========================
        MIETOBJEKT
@@ -100,7 +105,7 @@ export class PdfService {
       y,
       { maxWidth: 170 }
     );
-    y += 85;
+    y += 55;
 
     /* =========================
        KOSTENÜBERSICHT (wie zuvor)
@@ -135,6 +140,15 @@ export class PdfService {
     doc.setFontSize(12);
     doc.text('Gesamtbetrag CHF', 20, y);
     doc.text(total.toFixed(2), 180, y, { align: 'right' });
+    y += 6;
+
+    doc.setFontSize(9);
+    doc.text(
+      'Die Vermietung ist von der Mehrwertsteuer befreit.\nAlle Beträge in Schweizer Franken (CHF).',
+      20,
+      y
+    );
+
     y += 14;
 
     /* =========================
@@ -183,25 +197,14 @@ export class PdfService {
       + '"in Kürze" und direkt per Telefon und auch per Email zu melden.\n\n'
       + '3. Bagatellen, wie z.B. zerbrochenes Geschirr, können Sie uns per Abschluss Email mitteilen.\n\n'
       + '4. Das Chalet darf nur von derjenigen Anzahl Personen bewohnt werden, die im Mietvertrag '
-      + 'erwähnt sind. Für unerwartete Übernachtungen können Sie uns per Email informieren.\n\n'
+      + 'erwähnt sind. Für unerwartete Übernachtungen können Sie uns per Email informieren (zusätzliche Kosten betreffen nur die Bettwäsche und die Kurtaxen). Die maximale Anzahl Erwachsene und Kinder 6-16 Jahren ist 10.\n\n'
       + '5. Wir schätzen es sehr, wenn unsere Gäste 1-2 Tage nach ihrer Ankunft uns ein kurzes Email '
-      + 'zustellen.\n\n'
+      + 'zustellen. Ebenso finden wir es hilfreich, ein Email nach ihrer Abreise zu erhalten, mit einem kleinen Echo, über ihren Aufenthalt und was Probleme machte.\n\n'
       + '6. Wo dieser Vertrag keine besonderen Bestimmungen enthält, gelten die Artikel 253 bis 274 '
       + 'des Schweizerischen Obligationenrechts. Gerichtsstand ist Zürich.',
       20,
       y,
       { maxWidth: 170 }
-    );
-
-    /* =========================
-       MWST
-    ========================= */
-    doc.addPage();
-    doc.setFontSize(9);
-    doc.text(
-      'Die Vermietung ist von der Mehrwertsteuer befreit.\nAlle Beträge in Schweizer Franken (CHF).',
-      20,
-      20
     );
 
     doc.save('mietvertrag-chalet.pdf');
