@@ -6,4 +6,7 @@ export interface RentalInput {
   children: number;
   nights: number;
   tenant: Tenant;
+  arrivalDate: string; // YYYY-MM-DD
+  departureDate: string; // YYYY-MM-DD
+  autos: number;
 }

@@ -25,7 +25,21 @@ export class ContractComponent {
   // Mietdetails
   adults = 2;
   children = 1;
-  nights = 7;
+  autos = 2;
+
+  // Datum
+  arrivalDate!: string; // z.B. 2025-02-08
+  departureDate!: string; // z.B. 2025-02-15
+
+  get nights(): number {
+    if (this.arrivalDate && this.departureDate) {
+      const start = new Date(this.arrivalDate);
+      const end = new Date(this.departureDate);
+      const diffTime = end.getTime() - start.getTime();
+      return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    }
+    return 0;
+  }
 
   constructor(private pdfService: PdfService) {}
 
@@ -42,7 +56,10 @@ export class ContractComponent {
         place: this.place,
         email: this.email,
         mobile: this.mobile,
-      }
+      },
+      arrivalDate: this.arrivalDate,
+      departureDate: this.departureDate,
+      autos: this.autos
     };
     this.pdfService.generateContract(rentalInput);
   }

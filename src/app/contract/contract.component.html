@@ -9,9 +9,11 @@
   <label>Mobile: <input [(ngModel)]="mobile" /></label><br />
 
   <h3>Mietdetails</h3>
+  <label>Anreise: <input type="date" [(ngModel)]="arrivalDate" /></label><br />
+  <label>Abreise: <input type="date" [(ngModel)]="departureDate" /></label><br />
   <label>Erwachsene: <input type="number" [(ngModel)]="adults" min="1" /></label><br />
   <label>Kinder 6-16: <input type="number" [(ngModel)]="children" min="0" /></label><br />
-  <label>Nächte: <input type="number" [(ngModel)]="nights" min="1" /></label><br />
+  <label>Autos: <input type="number" [(ngModel)]="autos" min="0" /></label><br />
 
   <button (click)="generatePdf()">PDF Mietvertrag generieren</button>
 </div>

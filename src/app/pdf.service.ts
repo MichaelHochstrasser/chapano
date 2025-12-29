@@ -1,16 +1,17 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import jsPDF from 'jspdf';
-import { RentalCalculatorService } from './rental-calculator.service';
+import {RentalCalculatorService} from './rental-calculator.service';
 import {RentalInput} from "./RentalInput";
 
-@Injectable({ providedIn: 'root' })
+@Injectable({providedIn: 'root'})
 export class PdfService {
 
-  constructor(private calc: RentalCalculatorService) {}
+  constructor(private calc: RentalCalculatorService) {
+  }
 
   generateContract(input: RentalInput): void {
     const doc = new jsPDF();
-    const { rows, total } = this.calc.calculate(input);
+    const {rows, total} = this.calc.calculate(input);
 
     const pageHeight = 280;
     let y = 30;
@@ -103,9 +104,53 @@ export class PdfService {
       + 'ausserhalb unserer Privatstrasse, diese sind alle Privateigentum.',
       20,
       y,
-      { maxWidth: 170 }
+      {maxWidth: 170}
     );
     y += 55;
+
+    /* =========================
+       Aufenthaltdetails
+    ========================= */
+
+    // sicherstellen, dass doc & y definiert sind
+    ensurePage(60);
+    doc.setFontSize(12);
+    doc.text('Aufenthaltsdetails', 20, y);
+    doc.setFontSize(9);
+    y += 6;
+
+    const arrivalFormatted = new Date(input.arrivalDate).toLocaleDateString();
+    const departureFormatted = new Date(input.departureDate).toLocaleDateString();
+
+    const labelX = 20;   // linke Spalte (Bezeichnungen)
+    const valueX = 120;  // rechte Spalte (Werte)
+    const lineHeight = 6;
+
+// erste Zeile: Anreise
+    doc.text('Anreisetag:', labelX, y);
+    doc.text(`${arrivalFormatted} ab 14:00 Uhr`, valueX, y);
+    y += lineHeight;
+
+// zweite Zeile: Abreise
+    doc.text('Abreisetag:', labelX, y);
+    doc.text(`${departureFormatted} bis 10:00 Uhr`, valueX, y);
+    y += lineHeight;
+
+// dritte Zeile: Erwachsene
+    doc.text('Anzahl Erwachsene:', labelX, y);
+    doc.text(`${input.adults}`, valueX, y);
+    y += lineHeight;
+
+// vierte Zeile: Kinder
+    doc.text('Anzahl Kinder 6-16:', labelX, y);
+    doc.text(`${input.children}`, valueX, y);
+    y += lineHeight;
+
+// fünfte Zeile: Autos
+    doc.text('Autos:', labelX, y);
+    doc.text(`${input.autos}`, valueX, y);
+    y += lineHeight + 6; // Abstand zur nächsten Sektion
+
 
     /* =========================
        KOSTENÜBERSICHT (wie zuvor)
@@ -117,9 +162,9 @@ export class PdfService {
 
     doc.setFontSize(10);
     doc.text('Position', 20, y);
-    doc.text('Menge', 110, y, { align: 'right' });
-    doc.text('Einzelpreis', 145, y, { align: 'right' });
-    doc.text('Total', 180, y, { align: 'right' });
+    doc.text('Menge', 110, y, {align: 'right'});
+    doc.text('Einzelpreis', 145, y, {align: 'right'});
+    doc.text('Total', 180, y, {align: 'right'});
 
     y += 4;
     doc.line(20, y, 190, y);
@@ -128,9 +173,9 @@ export class PdfService {
     rows.forEach(r => {
       ensurePage(8);
       doc.text(r.label, 20, y);
-      doc.text(String(r.qty), 110, y, { align: 'right' });
-      doc.text(r.unit.toFixed(2), 145, y, { align: 'right' });
-      doc.text(r.total.toFixed(2), 180, y, { align: 'right' });
+      doc.text(String(r.qty), 110, y, {align: 'right'});
+      doc.text(r.unit.toFixed(2), 145, y, {align: 'right'});
+      doc.text(r.total.toFixed(2), 180, y, {align: 'right'});
       y += 6;
     });
 
@@ -139,7 +184,7 @@ export class PdfService {
 
     doc.setFontSize(12);
     doc.text('Gesamtbetrag CHF', 20, y);
-    doc.text(total.toFixed(2), 180, y, { align: 'right' });
+    doc.text(total.toFixed(2), 180, y, {align: 'right'});
     y += 6;
 
     doc.setFontSize(9);
@@ -178,7 +223,7 @@ export class PdfService {
       + 'den Mietpreis zurückzuerstatten.',
       20,
       y,
-      { maxWidth: 170 }
+      {maxWidth: 170}
     );
     y += 85;
 
@@ -204,7 +249,7 @@ export class PdfService {
       + 'des Schweizerischen Obligationenrechts. Gerichtsstand ist Zürich.',
       20,
       y,
-      { maxWidth: 170 }
+      {maxWidth: 170}
     );
 
     doc.save('mietvertrag-chalet.pdf');
