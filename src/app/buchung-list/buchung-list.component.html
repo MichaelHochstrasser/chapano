@@ -1,0 +1,24 @@
+<p-table [value]="buchungen" sortField="BegDat" [sortOrder]=1>
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="BegDat">Anreise</th>
+      <th>Gast</th>
+      <th>Status</th>
+      <th>Aktionen</th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-b>
+    <tr>
+      <td>{{ b.BegDat }}</td>
+      <td>{{ b.Vor }} {{ b.Nam }}</td>
+      <td>{{ b.Sta === 1 ? 'Neu' : 'Bestätigt' }}</td>
+      <td>
+        <button pButton label="Bestätigen" (click)="confirm(b)" *ngIf="b.Sta===1"></button>
+        <button pButton label="Vertrag raus" (click)="vertragOut(b)"></button>
+        <button pButton label="Vertrag rein" (click)="vertragIn(b)"></button>
+        <button pButton label="Bezahlt" (click)="bezahlt(b)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
