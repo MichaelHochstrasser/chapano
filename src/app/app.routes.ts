@@ -6,7 +6,7 @@ import {BuchungListComponent} from "./buchung-list/buchung-list.component";
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'contract',
+    redirectTo: 'calendar',
     pathMatch: 'full'
   },
   {

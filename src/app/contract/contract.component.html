@@ -1,19 +1,30 @@
-<div class="contract-config">
-  <h3>Mieterinformationen</h3>
-  <label>Vorname: <input [(ngModel)]="firstname" /></label><br />
-  <label>Nachname: <input [(ngModel)]="lastname" /></label><br />
-  <label>Strasse und Nummer: <input [(ngModel)]="addressline" /></label><br />
-  <label>PLZ: <input [(ngModel)]="zip" /></label><br />
-  <label>Ort: <input [(ngModel)]="place" /></label><br />
-  <label>Email: <input [(ngModel)]="email" /></label><br />
-  <label>Mobile: <input [(ngModel)]="mobile" /></label><br />
+<div class="grid">
+  <div class="col-12">
+    <h2>Mietvertrag erstellen</h2>
+  </div>
+  <div class="col-12">
+    <p-card class="card">
+      <div class="grid">
+        <div class="col-12">
+            <h3>Mieterinformationen</h3>
+            <label>Vorname: <input [(ngModel)]="firstname"/></label><br/>
+            <label>Nachname: <input [(ngModel)]="lastname"/></label><br/>
+            <label>Strasse und Nummer: <input [(ngModel)]="addressline"/></label><br/>
+            <label>PLZ: <input [(ngModel)]="zip"/></label><br/>
+            <label>Ort: <input [(ngModel)]="place"/></label><br/>
+            <label>Email: <input [(ngModel)]="email"/></label><br/>
+            <label>Mobile: <input [(ngModel)]="mobile"/></label><br/>
 
-  <h3>Mietdetails</h3>
-  <label>Anreise: <input type="date" [(ngModel)]="arrivalDate" /></label><br />
-  <label>Abreise: <input type="date" [(ngModel)]="departureDate" /></label><br />
-  <label>Erwachsene: <input type="number" [(ngModel)]="adults" min="1" /></label><br />
-  <label>Kinder 6-16: <input type="number" [(ngModel)]="children" min="0" /></label><br />
-  <label>Autos: <input type="number" [(ngModel)]="autos" min="0" /></label><br />
+            <h3>Mietdetails</h3>
+            <label>Anreise: <input type="date" [(ngModel)]="arrivalDate"/></label><br/>
+            <label>Abreise: <input type="date" [(ngModel)]="departureDate"/></label><br/>
+            <label>Erwachsene: <input type="number" [(ngModel)]="adults" min="1"/></label><br/>
+            <label>Kinder 6-16: <input type="number" [(ngModel)]="children" min="0"/></label><br/>
+            <label>Autos: <input type="number" [(ngModel)]="autos" min="0"/></label><br/>
 
-  <button (click)="generatePdf()">PDF Mietvertrag generieren</button>
+            <button (click)="generatePdf()">PDF Mietvertrag generieren</button>
+        </div>
+      </div>
+    </p-card>
+  </div>
 </div>

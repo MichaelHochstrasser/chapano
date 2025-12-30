@@ -4,6 +4,8 @@ import {CommonModule} from "@angular/common";
 import {TableModule} from "primeng/table";
 import {ButtonModule} from "primeng/button";
 import {HttpClientModule} from "@angular/common/http";
+import {Ripple} from "primeng/ripple";
+import {CardModule} from "primeng/card";
 
 @Component({
   standalone: true,
@@ -11,6 +13,8 @@ import {HttpClientModule} from "@angular/common/http";
     CommonModule,
     TableModule,
     ButtonModule,
+    Ripple,
+    CardModule
   ],
   templateUrl: './buchung-list.component.html'
 })

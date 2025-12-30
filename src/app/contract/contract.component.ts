@@ -2,12 +2,14 @@ import { Component } from '@angular/core';
 import {PdfService} from "../pdf.service";
 import {RentalInput} from "../RentalInput";
 import {FormsModule} from "@angular/forms";
+import {CardModule} from "primeng/card";
 
 @Component({
   selector: 'app-contract',
   templateUrl: './contract.component.html',
   imports: [
-    FormsModule
+    FormsModule,
+    CardModule
   ],
   standalone: true
 })

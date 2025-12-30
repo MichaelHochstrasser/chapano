@@ -4,16 +4,16 @@ import {FullCalendarModule} from "@fullcalendar/angular";
 import {BuchungService} from "../buchung.service";
 import {CommonModule} from "@angular/common";
 import {HttpClientModule} from "@angular/common/http";
+import {CardModule} from "primeng/card";
 
 @Component({
   standalone: true,
   imports: [
     CommonModule,
     FullCalendarModule,
+    CardModule,
   ],
-  template: `
-      <full-calendar [options]="calendarOptions"></full-calendar>
-  `
+  templateUrl: './calendar-view.component.html'
 })
 export class CalendarViewComponent implements OnInit {
 
